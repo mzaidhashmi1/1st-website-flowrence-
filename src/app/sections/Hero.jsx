@@ -4,37 +4,36 @@ import { CalendarCheck, Zap, Moon } from "lucide-react";
 
 const Hero = () => {
   return (
-    <div className="bg-white px-4 sm:px-6 md:px-10 pt-10 sm:pt-16 md:pt-20">
-      <section className="bg-[#D2EDF3] rounded-t-[40px] sm:rounded-t-[60px] md:rounded-t-[80px] min-h-screen flex items-center pb-0">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 w-full">
+    <div className="bg-white px-4 sm:px-6 md:px-10 pt-10 sm:pt-16 md:pt-22">
+      <section className="bg-[#D2EDF3] rounded-t-[40px] sm:rounded-t-[60px] md:rounded-t-[40px] min-h-screen pb-0">
+        <div className="max-w-7xl mx-auto px-0 sm:px-2 lg:px-4 py-16 sm:py-0 w-full">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
 
-            <div className="max-w-3xl text-center lg:text-left">
-              <p className="uppercase tracking-[0.2em] text-xs font-semibold text-[#1A609A] mb-4">
+            <div className="max-w-3xl text-center lg:text-left lg:-ml-16">
+              <p className=" text-sm  text-[#1A609A] mb-8">
                 — Private Health Services
               </p>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-[#0F2A47] leading-[1] sm:leading-[0.95] md:leading-[0.9] mb-5 sm:mb-6">
-                Private care made straightforward.
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.2rem] font-bold text-[#0F2A47] mb-5 sm:mb-6">
+                <span className="text-[#004F8F]">Private care</span> made straight<br/>forward.
+                <span className="text-[#004F8F]">
+                  Same day </span>appointments
+                
                 <br />
-                <span className="text-[#1A8FCE]">
-                  Same-day appointments
-                </span>
-                <br />
-                across multiple locations.
+                across <span className="text-[#004F8F]">multiple locations.</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-[#4A6070] leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-6 sm:mb-8">
+              <p className="text-base sm:text-sm text-[#4A6070] leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-6 sm:mb-8">
                 In-person consultations with qualified clinicians in a clean,
                 professional setting. Multiple locations, straightforward booking,
                 and transparent fees—no membership required.
               </p>
 
               <div className="flex flex-wrap justify-center lg:justify-start gap-3 sm:gap-4 mb-6 sm:mb-8">
-                <button className="bg-[#0F2A47] hover:bg-[#17395E] text-white font-medium px-5 sm:px-6 py-3 rounded-xl transition-all duration-200 text-sm sm:text-base w-full sm:w-auto">
+                <button className="w-[177px] h-[45px] bg-[#155E99] text-white text-sm font-semibold rounded-sm">
                   Book an Appointment
                 </button>
-                <button className="border border-[#0F2A47] text-[#0F2A47] hover:bg-[#0F2A47]/5 font-medium px-5 sm:px-6 py-3 rounded-xl transition-all duration-200 text-sm sm:text-base w-full sm:w-auto">
+                <button className="w-[177px] h-[45px] border border-blue text-blue-900 hover:bg-white/10 text-sm font-semibold px-6 py-3 rounded-sm transition-all duration-200">
                   View Services
                 </button>
               </div>
@@ -47,7 +46,7 @@ const Hero = () => {
                 ].map((item) => (
                   <div
                     key={item.label}
-                    className="bg-white border border-slate-200 text-[#0F2A47] text-xs sm:text-sm font-medium px-3 sm:px-4 py-2 rounded-full shadow-sm hover:shadow-md transition flex items-center gap-2"
+                    className="bg-white border border-blue-900/30 text-[#0F2A47] text-xs sm:text-sm font-medium px-3 sm:px-4 py-2 rounded-full hover:shadow-md transition flex items-center gap-2"
                   >
                     {item.icon}
                     {item.label}

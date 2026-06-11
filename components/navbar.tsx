@@ -25,6 +25,8 @@ export default function Navbar() {
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
+  const [language, setLanguage] = useState("EN");
+
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener("scroll", handleScroll);
@@ -41,7 +43,9 @@ export default function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [mobileOpen]);
 
   return (
@@ -50,10 +54,10 @@ export default function Navbar() {
         scrolled ? "shadow-md" : "border-b border-gray-100"
       }`}
     >
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <nav className="max-w-[1300px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
 
         <Link href="/" className="flex-shrink-0">
-          <img src="/flowrence.svg" alt="Flowrence" className="h-3 w-auto" />
+          <img src="/flowrence.svg" alt="Flowrence" className="h-4 w-auto" />
         </Link>
 
         <ul className="hidden lg:flex items-center gap-8">
@@ -66,9 +70,12 @@ export default function Navbar() {
               Services
               <ChevronDown
                 size={15}
-                className={`transition-transform duration-200 ${servicesOpen ? "rotate-180" : "rotate-0"}`}
+                className={`transition-transform duration-200 ${
+                  servicesOpen ? "rotate-180" : "rotate-0"
+                }`}
               />
             </button>
+
             <div
               className={`absolute top-full left-0 mt-2 w-52 bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden transition-all duration-200 ${
                 servicesOpen
@@ -100,8 +107,22 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden lg:flex items-center">
-          <button className="bg-[#0F2A47] hover:bg-[#17395E] text-white font-medium px-6 py-3 rounded-xl transition-all duration-200">
+        <div className="hidden lg:flex items-center gap-4">
+
+          <button
+            onClick={() => setLanguage(language === "EN" ? "FR" : "EN")}
+            className="text-sm font-semibold"
+          >
+            <span className={language === "EN" ? "text-[#155E99]" : "text-gray-400"}>
+              EN
+            </span>
+            <span className="mx-1 text-gray-300">|</span>
+            <span className={language === "FR" ? "text-[#155E99]" : "text-gray-400"}>
+              FR
+            </span>
+          </button>
+
+          <button className="w-[177px] h-[45px] bg-[#155E99] hover:bg-[#17395E] text-white font-medium rounded-sm transition-all duration-200">
             Book an Appointment
           </button>
         </div>
@@ -109,7 +130,6 @@ export default function Navbar() {
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
           className="lg:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition"
-          aria-label="Toggle menu"
         >
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -117,7 +137,9 @@ export default function Navbar() {
 
       <div
         className={`lg:hidden fixed inset-0 top-16 bg-white z-40 transition-all duration-300 overflow-y-auto ${
-          mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          mobileOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
         }`}
       >
         <div className="px-4 py-6 flex flex-col gap-1">
@@ -130,9 +152,12 @@ export default function Navbar() {
               Services
               <ChevronDown
                 size={16}
-                className={`transition-transform duration-200 ${mobileServicesOpen ? "rotate-180" : "rotate-0"}`}
+                className={`transition-transform duration-200 ${
+                  mobileServicesOpen ? "rotate-180" : "rotate-0"
+                }`}
               />
             </button>
+
             {mobileServicesOpen && (
               <div className="ml-4 mt-1 flex flex-col gap-1">
                 {services.map((service) => (
@@ -160,8 +185,12 @@ export default function Navbar() {
             </Link>
           ))}
 
+          <p className="px-3 py-3 text-sm text-[#155E99]">
+            EN | FR
+          </p>
+
           <div className="mt-4 pt-4 border-t border-gray-100">
-            <button className="w-full bg-[#0F2A47] hover:bg-[#17395E] text-white font-medium px-6 py-3 rounded-xl transition-all duration-200">
+            <button className="w-[177px] h-[45px] bg-[#155E99] text-white text-sm font-semibold rounded-sm">
               Book an Appointment
             </button>
           </div>

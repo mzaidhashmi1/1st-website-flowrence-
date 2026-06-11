@@ -111,16 +111,14 @@ const Services = () => {
 
   return (
     <section className="bg-white py-12 sm:py-16 md:py-20 lg:py-24 rounded-t-[40px] sm:rounded-t-[60px] md:rounded-t-[80px] -mt-10 sm:-mt-16 md:-mt-20 relative z-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Heading */}
         <div className="text-center mb-8 sm:mb-12 md:mb-16">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#0F2A47] mb-4">
             Our Services
           </h1>
         </div>
 
-        {/* Services Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
           {services.map((service, index) => (
             <div
@@ -128,8 +126,8 @@ const Services = () => {
               className="
                 bg-white border border-slate-200 border-t-4 border-t-[#8DD0DE]
                 rounded-3xl p-4 sm:p-5 md:p-6
-                shadow-sm hover:shadow-lg transition-all duration-300
-                w-full h-auto min-h-[200px] sm:h-[220px]
+                 hover:shadow-lg transition-all duration-300
+                w-[450px] h-auto min-h-[200px] sm:h-[220px]
                 flex flex-col justify-between
               "
             >
@@ -163,9 +161,9 @@ const Services = () => {
               </div>
 
               <div className="flex justify-between items-center pt-3 sm:pt-4">
-                <button className="bg-[#0F2A47] hover:bg-[#17395E] text-white text-sm font-medium px-3 py-1.5 rounded-xl transition">
-                  Book Now
-                </button>
+                <button className="w-[100px] h-[40px] bg-[#155E99] hover:bg-[#17395E] text-white font-medium rounded-sm transition-all duration-200">
+          Book Now
+        </button>
                 {service.icon && (
                   <div className="w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center flex-shrink-0">
                     <img src={service.icon} alt="service icon" className="w-10 h-10 sm:w-12 sm:h-12" />
@@ -177,7 +175,6 @@ const Services = () => {
         </div>
       </div>
 
-      {/* Popup */}
       {showPopup && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4">
           <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-xl w-full shadow-2xl relative">
@@ -218,7 +215,7 @@ const Services = () => {
           {stats.map((stat, index) => (
             <div key={stat.label} className="flex items-center">
               <div className="flex flex-col items-center px-4 sm:px-8 md:px-12 text-center">
-                <span className="text-4xl sm:text-5xl md:text-6xl font-bold text-[#1a3a6b] leading-none mb-2 sm:mb-3">
+                <span className="text-4xl sm:text-5xl md:text-6xl font-bold text-[#004F8F] leading-none mb-2 sm:mb-3">
                   {stat.value}
                 </span>
                 <span className="text-xs sm:text-sm text-gray-500 font-normal tracking-wide">

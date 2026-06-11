@@ -20,17 +20,15 @@ const Pricing = () => {
 
         <p className="text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed mb-10">
           Pay only for the care you need — when you need it.
-          Straightforward pricing, no hidden costs, and no long-term
-          commitments.
         </p>
 
         <div className="flex flex-wrap justify-center gap-4">
 
-          <button className="bg-white text-[#01304B] hover:bg-slate-100 font-medium px-6 py-3 rounded-xl transition-all duration-200">
-            Book an Appointment
-          </button>
+          <button className="w-[177px] h-[45px] bg-white hover:bg-white text-black text-sm font-semibold rounded-sm transition-all duration-200">
+          Book an Appointment
+        </button>
 
-          <button className="border border-white/30 text-white hover:bg-white/10 font-medium px-6 py-3 rounded-xl transition-all duration-200">
+          <button className="w-[177px] h-[45px] border border-white/30 text-white hover:bg-white/10 text-sm font-semibold px-6 py-3 rounded-sm transition-all duration-200">
             View Services
           </button>
 

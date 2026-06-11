@@ -41,24 +41,23 @@ const Reviews = () => {
   const visibleCards = 2;
 
   return (
-    <section className="bg-[#D2EDF3] py-24 overflow-x-hidden">
+    <section className="bg-[#F0F8FA] py-24 overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="grid lg:grid-cols-[420px_1fr] gap-16 items-center">
 
-          {/* Left side — unchanged */}
           <div>
             <p className="uppercase tracking-[0.2em] text-xs font-semibold text-[#1A609A] mb-5">
               — Patient Reviews
             </p>
-            <h1 className="text-4xl md:text-5xl font-bold text-[#0F2A47] leading-tight mb-8">
+            <h1 className="text-5xl md:text-5xl font-bold text-[#0F2A47] leading-tight mb-8">
               What Our
               <br />
-              <span className="text-[#1A8FCE]">Patients</span>
+              <span className="text-[#004F8F]">Patients</span>
               <br />
-              Are Saying
+              Are <span className="text-[#004F8F]">Saying</span>
             </h1>
             <div className="flex items-center gap-4 mb-8">
-              <span className="text-6xl font-bold text-[#0F2A47]">4.9</span>
+              <span className="text-4xl font-bold text-[#004F8F]">4.9</span>
               <div>
                 <div className="text-[#F5A623] text-xl">★★★★★</div>
                 <p className="text-sm text-[#4A6070]">Based on 200+ reviews</p>
@@ -70,7 +69,6 @@ const Reviews = () => {
             </button>
           </div>
 
-          {/* Right side — fixed */}
           <div className="min-w-0">
             <div className="overflow-hidden w-full">
               <div
@@ -82,7 +80,7 @@ const Reviews = () => {
                 {reviews.map((review) => (
                   <div
                     key={review.name}
-                    className="flex-shrink-0 w-[320px] bg-white border border-slate-200 rounded-3xl p-6 shadow-sm"
+                    className="flex-shrink-0 w-[480px] bg-white border border-blue-900 rounded-3xl p-6 shadow-sm "
                   >
                     <div className="flex justify-between items-start mb-5">
                       <div className="flex items-center gap-3">
@@ -100,7 +98,7 @@ const Reviews = () => {
                           </div>
                         </div>
                       </div>
-                      <img src="/google.svg" alt="Google" className="w-5 h-5" />
+                      <img src="/google.svg" alt="Google" className="w-8 h-8" />
                     </div>
                     <p className="text-gray-600 leading-7 text-sm">"{review.text}"</p>
                   </div>

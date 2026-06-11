@@ -29,20 +29,7 @@ const Footer = () => {
               ].map((icon, index) => (
                 <button
                   key={index}
-                  className="
-                    w-10
-                    h-10
-                    rounded-full
-                    border
-                    border-white/60
-                    flex
-                    items-center
-                    justify-center
-                    hover:bg-white
-                    hover:text-[#01304B]
-                    transition-all
-                    duration-300
-                  "
+                  className=" w-10 h-10 rounded-full border border-white/60 flex items-center justify-center hover:bg-white hover:text-[#01304B] transition-all duration-300"
                 >
                   {icon}
                 </button>
@@ -70,7 +57,7 @@ const Footer = () => {
             </div>
           </div>
 
-          <div>
+          <div className="pl-15">
             <h3 className="font-semibold text-lg mb-5">
               Services
             </h3>
@@ -90,7 +77,7 @@ const Footer = () => {
             </div>
           </div>
 
-          <div>
+          <div className="pl-15">
             <h3 className="font-semibold text-lg mb-5">
               Legal
             </h3>
@@ -108,7 +95,7 @@ const Footer = () => {
 
         </div>
 
-        <div className="border-t border-white/15 mt-10 pt-5">
+        <div className="border-t border-white/15 mt-7 pt-7 -mb-5">
           <p className="text-gray-400 text-sm">
             © 2026 Flowrence. All rights reserved.
           </p>

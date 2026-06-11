@@ -77,11 +77,11 @@ export default function ScrollTimeline() {
 
   return (
     <section className="relative bg-[#D2EDF3] min-h-screen py-24 px-4">
-      <p className="text-center text-sm font-bold text-[#0d3b6e] mb-8">
-        How it works
+      <p className="text-center text-md text-[#0d3b6e] mb-8">
+        — How It Works
       </p>
-      <h2 className="text-center text-5xl font-bold text-[#0d3b6e] m-8">Book in minutes</h2>
-      <p className="text-center text-sm font-bold text-gray-500 mb-20">
+      <h2 className="text-center text-5xl font-bold text-[#0d3b6e] m-8">Book <span className="text-black">in minutes</span></h2>
+      <p className="text-center text-md text-gray-500 mb-20">
         A clear, guided process from selecting a service to your visit.
       </p>
 
@@ -112,14 +112,14 @@ export default function ScrollTimeline() {
               >
                 <div
                   className={cn(
-                    "w-20 h-20 rounded-full flex items-center justify-center transition-all duration-700",
+                    "w-30 h-30 rounded-full flex items-center justify-center transition-all duration-700",
                   )}
                 >
                   <img
                     src={step.icon}
                     alt={step.title}
-                    width={100}
-                    height={100}
+                    width={200}
+                    height={200}
                   />
                 </div>
               </div>
@@ -152,7 +152,7 @@ export default function ScrollTimeline() {
                 >
                   {step.number}
                 </span>
-                <h3 className="text-lg font-bold text-[#0d3b6e] mt-1">{step.title}</h3>
+                <h3 className="text-lg font-bold text-black mt-1">{step.title}</h3>
                 <p className="text-sm text-[#5a7fa0] mt-1">{step.description}</p>
               </div>
             </div>

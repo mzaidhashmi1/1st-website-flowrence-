@@ -1,0 +1,164 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+const cn = (...classes) => classes.filter(Boolean).join(" ");
+
+const steps = [
+  {
+    id: 1,
+    number: "01",
+    title: "Select a service",
+    description: "Choose the care you need.",
+    icon: "/report.svg",
+    side: "left",
+  },
+  {
+    id: 2,
+    number: "02",
+    title: "Choose location & time",
+    description: "Pick the clinic and an available slot.",
+    icon: "/calendar.svg",
+    side: "right",
+  },
+  {
+    id: 3,
+    number: "03",
+    title: "Enter your details",
+    description: "Provide the required information.",
+    icon: "/detail.svg",
+    side: "left",
+  },
+  {
+    id: 4,
+    number: "04",
+    title: "Confirm your reservation",
+    description: "Confirm with credit card details (authorization only).",
+    icon: "/thumb.svg",
+    side: "right",
+  },
+  {
+    id: 5,
+    number: "05",
+    title: "Prepare for your visit",
+    description: "Review instructions and arrive on time.",
+    icon: "/build.svg",
+    side: "left",
+  },
+];
+
+export default function ScrollTimeline() {
+  const [activeStep, setActiveStep] = useState(0);
+  const stepRefs = useRef([]);
+
+  useEffect(() => {
+    const observers = stepRefs.current.map((ref, index) => {
+      if (!ref) return null;
+
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setActiveStep(index);
+          }
+        },
+        {
+          rootMargin: "-35% 0px -35% 0px",
+          threshold: 0,
+        }
+      );
+
+      observer.observe(ref);
+      return observer;
+    });
+
+    return () => {
+      observers.forEach((obs) => obs?.disconnect());
+    };
+  }, []);
+
+  return (
+    <section className="relative bg-[#D2EDF3] min-h-screen py-24 px-4">
+      <p className="text-center text-sm font-bold text-[#0d3b6e] mb-8">
+        How it works
+      </p>
+      <h2 className="text-center text-5xl font-bold text-[#0d3b6e] m-8">Book in minutes</h2>
+      <p className="text-center text-sm font-bold text-gray-500 mb-20">
+        A clear, guided process from selecting a service to your visit.
+      </p>
+
+      <div className="relative max-w-3xl mx-auto">
+        <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[2px] bg-[#a8cce4]" />
+
+        {steps.map((step, index) => {
+          const Icon = step.icon;
+          const isActive = index <= activeStep;
+          const isCurrent = index === activeStep;
+
+          return (
+            <div
+              key={step.id}
+              ref={(el) => { stepRefs.current[index] = el; }}
+              className={cn(
+                "relative flex items-center gap-8 mb-24 transition-all duration-700",
+                step.side === "left"
+                  ? "flex-row"      
+                  : "flex-row-reverse" 
+              )}
+            >
+              <div
+                className={cn(
+                  "flex-1 flex transition-all duration-700",
+                  step.side === "left" ? "justify-end pr-12" : "justify-start pl-12"
+                )}
+              >
+                <div
+                  className={cn(
+                    "w-20 h-20 rounded-full flex items-center justify-center transition-all duration-700",
+                  )}
+                >
+                  <img
+                    src={step.icon}
+                    alt={step.title}
+                    width={100}
+                    height={100}
+                  />
+                </div>
+              </div>
+
+              <div className="absolute left-1/2 -translate-x-1/2 z-10">
+                <div
+                  className={cn(
+                    "w-4 h-4 rounded-full border-2 transition-all duration-500",
+                    isCurrent
+                      ? "bg-[#1a5fa8] border-[#1a5fa8] scale-150"
+                      : isActive
+                      ? "bg-[#1a5fa8] border-[#1a5fa8]"
+                      : "bg-white border-[#a8cce4]"
+                  )}
+                />
+              </div>
+
+              <div
+                className={cn(
+                  "flex-1 transition-all duration-700",
+                  step.side === "left" ? "pl-12" : "pr-12 text-right",
+                  isActive ? "opacity-100 translate-y-0" : "opacity-40 translate-y-2"
+                )}
+              >
+                <span
+                  className={cn(
+                    "text-5xl font-black transition-colors duration-500",
+                    isActive ? "text-[#1a5fa8]" : "text-[#a8cce4]"
+                  )}
+                >
+                  {step.number}
+                </span>
+                <h3 className="text-lg font-bold text-[#0d3b6e] mt-1">{step.title}</h3>
+                <p className="text-sm text-[#5a7fa0] mt-1">{step.description}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

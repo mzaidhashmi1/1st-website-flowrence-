@@ -61,12 +61,11 @@ export default function Navbar() {
         </Link>
 
         <ul className="hidden lg:flex items-center gap-8">
-          <li
-            className="relative"
-            onMouseEnter={() => setServicesOpen(true)}
-            onMouseLeave={() => setServicesOpen(false)}
-          >
-            <button className="flex items-center gap-1 text-sm font-medium text-gray-700 hover:text-black transition-colors">
+          <li className="relative">
+            <button
+              onClick={() => setServicesOpen(!servicesOpen)}
+              className="flex items-center gap-1 text-sm font-medium text-gray-700 hover:text-[#004F8F] transition-colors"
+            >
               Services
               <ChevronDown
                 size={15}
@@ -87,7 +86,7 @@ export default function Navbar() {
                 <Link
                   key={service.href}
                   href={service.href}
-                  className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-black transition-colors"
+                  className="block px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#004F8F] transition-colors"
                 >
                   {service.label}
                 </Link>
@@ -99,7 +98,7 @@ export default function Navbar() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="text-sm font-medium text-gray-700 hover:text-black transition-colors"
+                className="text-sm font-medium text-gray-700 hover:text-[#004F8F] transition-colors"
               >
                 {link.label}
               </Link>

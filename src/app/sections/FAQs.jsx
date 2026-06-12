@@ -110,64 +110,84 @@ export default function FAQPage() {
   const toggle = (i) => setOpenIndex(openIndex === i ? null : i);
 
   return (
-    <div className="min-h-screen bg-white font-sans px-4 sm:px-8 md:px-10 py-10 sm:py-14 md:py-16 flex flex-col lg:flex-row gap-8 sm:gap-10 lg:gap-16 box-border">
+    <div className="min-h-screen bg-white font-sans">
+      <div className="max-w-[1500px] mx-auto px-10 sm:px-16 lg:px-24 py-12 sm:py-16 md:py-20 flex flex-col lg:flex-row gap-12 lg:gap-20">
 
-      <div className="w-full lg:w-[280px] lg:flex-shrink-0 pt-0 lg:pt-2 ml-30">
-        <p className="text-xs text-slate-500 mb-4 tracking-wide text-blue-900">— FAQs</p>
-        <h1 className="text-3xl sm:text-3xl font-extrabold text-[#1A609A] leading-tight mb-4">
-          Got questions?<br /><span className="text-black">We've got answers.</span>
-        </h1>
-        <p className="text-xs text-slate-500 leading-relaxed">
-          Everything you need to know about booking, services, and your care at Flowrence.
-        </p>
-      </div>
+        {/* LEFT SIDE */}
+        <div className="w-full lg:w-[350px] lg:flex-shrink-0 pt-0 lg:pt-2">
+          <p className="text-xs text-blue-900 mb-4 tracking-wide">
+            — FAQs
+          </p>
 
-      <div className="flex-1 min-w-0">
+          <h1 className="text-4xl sm:text-4xl font-extrabold text-[#1A609A] leading-tight mb-4">
+            Got questions?<br />
+            <span className="text-black">We've got answers.</span>
+          </h1>
 
-        <div className="flex flex-wrap gap-2 mb-6">
-          {tabs.map((tab) => (
-            <button
-              key={tab}
-              onClick={() => { setActiveTab(tab); setOpenIndex(0); }}
-              className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-xs font-small transition-all duration-150 border
-                ${activeTab === tab
-                  ? "bg-[#1A609A] text-white border-[#1A609A]"
-                  : "bg-transparent text-slate-600 border-slate-200 hover:border-slate-400"
-                }`}
-            >
-              {tab}
-            </button>
-          ))}
+          <p className="text-xs text-slate-500 leading-relaxed">
+            Everything you need to know about booking, services, and your care at Flowrence.
+          </p>
         </div>
 
-        <div className="flex flex-col gap-2 sm:gap-2.5 mr-50">
-          {faqs[activeTab].map((item, i) => (
-            <div
-              key={i}
-              className="bg-[#EAF4F8] rounded-xl overflow-hidden shadow-sm"
-            >
-              <button
-                onClick={() => toggle(i)}
-                aria-expanded={openIndex === i}
-                className="w-full flex justify-between items-center px-4 sm:px-6 py-4 sm:py-5 text-left bg-transparent border-none cursor-pointer gap-3"
-              >
-                <span className="text-sm sm:text-base font-semibold text-[#0f2d5e]">
-                  Q. {item.q}
-                </span>
-                <span className="text-xl sm:text-2xl text-blue-700 flex-shrink-0 leading-none">
-                  {openIndex === i ? "×" : "+"}
-                </span>
-              </button>
+        {/* RIGHT SIDE */}
+        <div className="flex-1 min-w-0">
 
-              <div
-                className={`px-4 sm:px-6 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 overflow-hidden transition-all duration-300 ease-in-out ${
-                  openIndex === i ? "max-h-40 py-3 opacity-100" : "max-h-0 py-0 opacity-0"
-                }`}
+          {/* TABS */}
+          <div className="flex flex-wrap gap-2 mb-6">
+            {tabs.map((tab) => (
+              <button
+                key={tab}
+                onClick={() => {
+                  setActiveTab(tab);
+                  setOpenIndex(0);
+                }}
+                className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-semibold transition-all border
+                  ${
+                    activeTab === tab
+                      ? "bg-[#1A609A] text-white border-[#1A609A]"
+                      : "bg-transparent text-[#004F8F] border-white hover:bg-[#EDF4F8]"
+                  }`}
               >
-                {item.a}
+                {tab}
+              </button>
+            ))}
+          </div>
+
+          <hr className="w-full max-w-[910px] -mt-2 pb-5" />
+
+          {/* FAQ ITEMS */}
+          <div className="flex flex-col gap-2 sm:gap-2.5">
+            {faqs[activeTab].map((item, i) => (
+              <div
+                key={i}
+                className="bg-[#EAF4F8] rounded-xl overflow-hidden shadow-sm w-full max-w-[896px]"
+              >
+                <button
+                  onClick={() => toggle(i)}
+                  className="w-full flex justify-between items-center px-4 sm:px-6 py-4 sm:py-5 text-left"
+                >
+                  <span className="text-sm sm:text-base font-semibold text-[#0f2d5e]">
+                    Q. {item.q}
+                  </span>
+
+                  <span className="text-xl sm:text-2xl text-[#004F8F]">
+                    {openIndex === i ? "×" : "+"}
+                  </span>
+                </button>
+
+                <div
+                  className={`px-4 sm:px-6 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 overflow-hidden transition-all duration-300 ${
+                    openIndex === i
+                      ? "max-h-40 py-3 opacity-100"
+                      : "max-h-0 py-0 opacity-0"
+                  }`}
+                >
+                  {item.a}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+
         </div>
       </div>
     </div>

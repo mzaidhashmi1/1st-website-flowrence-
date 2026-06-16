@@ -48,50 +48,44 @@ const steps = [
 ];
 
 export default function ScrollTimeline() {
-  const [activeStep, setActiveStep] = useState(0);
+  const [activeStep, setActiveStep] = useState(-1);
   const [progressHeight, setProgressHeight] = useState(0);
 
   const stepRefs = useRef([]);
+  const lineRef = useRef(null);
 
   useEffect(() => {
-    const observers = stepRefs.current.map((ref, index) => {
-      if (!ref) return null;
+   const handleScroll = () => {
+  const viewportCenter = window.innerHeight / 2;
 
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setActiveStep(index);
-          }
-        },
-        {
-          rootMargin: "-35% 0px -35% 0px",
-          threshold: 0,
-        }
-      );
+  let newActive = -1;
+  let newProgressHeight = 0;
 
-      observer.observe(ref);
-      return observer;
-    });
+  const firstRef = stepRefs.current[0];
+  if (!firstRef || !lineRef.current) return;
 
-    return () => {
-      observers.forEach((obs) => obs?.disconnect());
-    };
+  stepRefs.current.forEach((ref, index) => {
+    if (!ref) return;
+    const rect = ref.getBoundingClientRect();
+    const stepCenter = rect.top + rect.height / 2;
+
+    if (stepCenter <= viewportCenter) {
+      newActive = index;
+
+      const lineRect = lineRef.current.getBoundingClientRect();
+      newProgressHeight = stepCenter - lineRect.top;
+    }
+  });
+
+  setActiveStep(newActive);
+  setProgressHeight(newProgressHeight);
+};
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll(); // run on mount
+
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  useEffect(() => {
-    const firstStep = stepRefs.current[0];
-    const currentStep = stepRefs.current[activeStep];
-
-    if (!firstStep || !currentStep) return;
-
-    const firstCenter =
-      firstStep.offsetTop + firstStep.offsetHeight / 2;
-
-    const currentCenter =
-      currentStep.offsetTop + currentStep.offsetHeight / 2;
-
-    setProgressHeight(currentCenter - firstCenter);
-  }, [activeStep]);
 
   return (
     <section className="relative bg-[#D2EDF3] min-h-screen py-24 px-4">
@@ -108,9 +102,12 @@ export default function ScrollTimeline() {
       </p>
 
       <div className="relative max-w-3xl mx-auto">
-        <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[2px] bg-[#a8cce4]">
+        <div
+          ref={lineRef}
+          className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[2px] bg-[#a8cce4]"
+        >
           <div
-            className="w-full bg-[#004F8F] transition-all duration-700 ease-out"
+            className="w-full bg-[#004F8F] transition-all duration-300 ease-out"
             style={{ height: `${progressHeight}px` }}
           />
         </div>
@@ -127,9 +124,7 @@ export default function ScrollTimeline() {
               }}
               className={cn(
                 "relative flex items-center gap-8 mb-24 transition-all duration-700",
-                step.side === "left"
-                  ? "flex-row"
-                  : "flex-row-reverse"
+                step.side === "left" ? "flex-row" : "flex-row-reverse"
               )}
             >
               <div
@@ -170,9 +165,7 @@ export default function ScrollTimeline() {
               <div
                 className={cn(
                   "flex-1 transition-all duration-700",
-                  step.side === "left"
-                    ? "pl-12"
-                    : "pr-12 text-right",
+                  step.side === "left" ? "pl-12" : "pr-12 text-right",
                   isActive
                     ? "opacity-100 translate-y-0"
                     : "opacity-40 translate-y-2"

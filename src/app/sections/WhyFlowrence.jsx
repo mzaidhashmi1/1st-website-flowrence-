@@ -72,7 +72,24 @@ const WhyFlowrence = () => {
 
             <div className="space-y-8 sm:space-y-10 md:space-y-6 mr-20">
               {features.map((feature) => (
-                <div key={feature.title} className="group flex items-start gap-4 sm:gap-5 hover:bg-white rounded-xl transition-all duration-300"  >
+                <div
+                  key={feature.title}
+                  className="
+                    group relative flex items-start gap-4 sm:gap-5
+                    rounded-xl hover:bg-white
+                    transition-all duration-300
+                  "
+                >
+                  <div
+                    className="
+                      absolute left-0 top-[15%] bottom-[15%]
+                      w-[4px]
+                      bg-transparent
+                      group-hover:bg-[#155E99]
+                      transition-all duration-300
+                      rounded-full
+                    "
+                  />
                   <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-14 md:h-14 bg-white rounded-2xl border border-slate-200 flex items-center justify-center flex-shrink-0 mb-5 mt-5 mr-5 ml-5 transition-all duration-300 group-hover:bg-[#155E99]">
                     <Image
                       src={feature.icon}
@@ -132,9 +149,9 @@ const WhyFlowrence = () => {
           <span className="text-[#155E99]">designed around you?</span>
         </p>
 
-        <button className="w-[177px] h-[45px] bg-[#155E99] hover:bg-[#17395E] text-white font-medium rounded-sm transition-all duration-200 mr-8">
-          Book an Appointment
-        </button>
+        <button className="w-[177px] h-[45px] bg-[#1A609A] hover:bg-[#17395E] text-white text-[14px] font-medium rounded-sm transition-all duration-200 mr-8">
+            Book an Appointment
+          </button>
       </div>
 
         </div>

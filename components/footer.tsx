@@ -9,14 +9,14 @@ import {
 const Footer = () => {
   return (
     <footer className="bg-[#01304B] text-white">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-4 py-12">
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.5fr_auto_auto_auto] gap-8">
 
           <div>
-            <img src="/flowrence.svg" alt="Flowrence Logo" className="invert h-5 w-auto mt-3" />
+            <img src="/flowrence.svg" alt="Flowrence Logo" className="invert h-4 w-auto mt-3" />
 
-            <p className="text-gray-300 mt-2 text-sm">
+            <p className="text-gray-300 mt-6 text-sm mb-6">
               Private health services
             </p>
 
@@ -42,7 +42,7 @@ const Footer = () => {
               Company
             </h3>
 
-            <div className="space-y-3 text-sm text-gray-300">
+            <div className="space-y-5 text-sm text-gray-300">
               <a href="#" className="block hover:text-white transition">
                 About
               </a>
@@ -62,7 +62,7 @@ const Footer = () => {
               Services
             </h3>
 
-            <div className="space-y-3 text-sm text-gray-300">
+            <div className="space-y-5 text-sm text-gray-300">
               <a href="#" className="block hover:text-white transition">
                 Services
               </a>
@@ -82,7 +82,7 @@ const Footer = () => {
               Legal
             </h3>
 
-            <div className="space-y-3 text-sm text-gray-300">
+            <div className="space-y-5 text-sm text-gray-300">
               <a href="#" className="block hover:text-white transition">
                 Terms of Use
               </a>

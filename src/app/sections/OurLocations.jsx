@@ -32,9 +32,9 @@ const OurLocations = () => {
         </p>
 
         <div className="flex justify-end -mt-10">
-          <div className="w-[240px] h-[45px] bg-white shadow-lg border border-black-900 rounded-full flex items-center px-3 gap-2">
+          <div className="w-[240px] h-[45px] bg-white shadow-sm border border-[#BFD3E3] rounded-full flex items-center px-3 gap-2">
             <MapPin className="text-blue-900 w-4 h-4" />
-            <p className="text-black text-sm">9 locations across Québec</p>
+            <p className="text-black text-sm pl-2">9 locations across Québec</p>
           </div>
         </div>
 
@@ -64,17 +64,42 @@ const OurLocations = () => {
                 />
               </div>
 
-              <div>
-                <p className="text-xs sm:text-sm opacity-90 tracking-widest uppercase">{data.reg}</p>
-                <h2 className="text-lg sm:text-xl font-semibold mt-1">{data.con}</h2>
-                <p className="text-xs sm:text-sm opacity-90 ">
-                  {data.loc}
-                </p>
-                <div className="pt-3 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-all duration-300 border-t border-white/40">
-                  <p className="text-sm whitespace-nowrap ">View location & book →</p>
-                  <p className="text-sm whitespace-nowrap">• Open Now</p>
-                </div>
-              </div>
+                    <div
+        className="
+          transform transition-all duration-500 ease-in-out
+          translate-y-10 group-hover:translate-y-0
+        "
+      >
+        <p className="text-xs sm:text-sm opacity-90 tracking-widest uppercase">
+          {data.reg}
+        </p>
+
+        <h2 className="text-lg sm:text-xl font-semibold mt-1">
+          {data.con}
+        </h2>
+
+        <p className="text-xs sm:text-sm opacity-90">
+          {data.loc}
+        </p>
+
+        <div
+          className="
+            mt-4 pt-3 border-t border-white/40
+            flex justify-between items-center
+            opacity-0 translate-y-4
+            group-hover:opacity-100 group-hover:translate-y-0
+            transition-all duration-500
+          "
+        >
+          <p className="text-sm whitespace-nowrap">
+            View location & book →
+          </p>
+
+          <p className="text-sm whitespace-nowrap">
+            • Open Now
+          </p>
+        </div>
+      </div>
 
             </div>
 
@@ -95,7 +120,7 @@ const OurLocations = () => {
           >More locations coming soon. Book at the nearest clinic and we'll take care of the rest.</p>
           </div>
 
-          <button className="w-[177px] h-[45px] bg-[#155E99] hover:bg-[#17395E] text-white font-medium rounded-sm transition-all duration-200">
+          <button className="w-[177px] h-[45px] bg-[#1A609A] hover:bg-[#17395E] text-white text-[14px] font-medium rounded-sm transition-all duration-200">
             Book an Appointment
           </button>
 

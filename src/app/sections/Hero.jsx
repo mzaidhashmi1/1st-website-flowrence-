@@ -1,19 +1,19 @@
 "use client";
 import React from "react";
-import { CalendarCheck, Zap, Moon } from "lucide-react";
+import { Calendar, TrendingUp, Clock } from "lucide-react";
 
 const Hero = () => {
   return (
-    <div className="bg-white px-4 sm:px-6 md:px-10 pt-10 sm:pt-16 md:pt-22">
+    <div className="bg-white px-2 sm:px-4 md:px-8 pt-10 sm:pt-16 md:pt-24">
       <section className="bg-[#D2EDF3] rounded-t-[40px] sm:rounded-t-[60px] md:rounded-t-[40px] min-h-[700px] lg:min-h-screen pb-20 lg:pb-32">
         <div className="max-w-7xl mx-auto px-0 sm:px-2 lg:px-4 py-16 sm:py-0 w-full">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div className="max-w-3xl text-center lg:text-left lg:-ml-16 lg:-translate-y-10">
-              <p className="text-sm text-[#1A609A] mb-8">
+              <p className="text-sm text-[#1A609A] mb-6 font-semibold">
                 — Private Health Services
               </p>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.2rem] font-bold text-[#0F2A47] leading-[1.1] mb-5 sm:mb-6">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[51px] font-bold text-[#0F2A47] leading-[1.1] mb-5 sm:mb-8">
                 <span className="text-[#004F8F]">Private care</span> made
                 straight
                 <br />
@@ -25,7 +25,7 @@ const Hero = () => {
                 <span className="text-[#004F8F]">multiple locations</span>
               </h1>
 
-              <p className="text-base sm:text-md text-[#4A6070] leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-6 sm:mb-8">
+              <p className="text-base sm:text-sm text-[#4A6070] leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-6 sm:mb-8">
                 In-person consultations with qualified clinicians in a clean,
                 professional setting. Multiple locations, straightforward
                 booking, and transparent fees—no membership required.
@@ -43,11 +43,11 @@ const Hero = () => {
 
               <div className="flex flex-wrap justify-center lg:justify-start gap-2 sm:gap-3">
                 {[
-                  { label: "Easy Booking", icon: <CalendarCheck size={15} /> },
-                  { label: "Quick Results", icon: <Zap size={15} /> },
+                  { label: "Easy Booking", icon: <Calendar size={15} className="text-[#1A609A]" /> },
+                  { label: "Quick Results", icon: <TrendingUp size={15} /> },
                   {
                     label: "Evenings & Weekends",
-                    icon: <Moon size={15} />,
+                    icon: <Clock size={15} />,
                   },
                 ].map((item) => (
                   <div
@@ -61,7 +61,7 @@ const Hero = () => {
               </div>
             </div>
 
-            <div className="flex justify-center lg:justify-end items-end self-end mt-8 lg:mt-0">
+            <div className="flex justify-center lg:justify-end items-end self-end mt-8 lg:mt-0 ml-10 ">
               <img
                 src="/hero.svg"
                 alt="Hero Illustration"

@@ -17,22 +17,22 @@ const OurLocations = () => {
   return (
     <div className="bg-white py-12 sm:py-16 md:py-20">
 
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-8 md:px-10">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 md:px-4 mt-10">
 
-        <p className="text-[#004F8F] text-sm sm:text-base">
+        <p className="text-[#004F8F] text-xs xs:text-base font-semibold">
           — Our Locations
         </p>
 
-        <h1 className="text-3xl sm:text-4xl md:text-4xl text-black font-bold mt-4">
+        <h1 className="text-3xl sm:text-4xl md:text-[40px] text-black font-bold mt-6">
           Find a clinic <span className="text-blue-900">near you</span>
         </h1>
 
-        <p className="text-sm text-gray-500 mt-4 max-w-2xl">
-          Multiple locations across Québec — open evenings and weekends. Book your visit in advance.
+        <p className="text-sm text-gray-500 mt-6">
+          Multiple locations across Québec — open evenings and <br/> weekends. Book your visit in advance.
         </p>
 
-        <div className="mt-6 flex justify-end">
-          <div className="w-[220px] h-[40px] bg-white shadow-lg border border-blue-900 rounded-full flex items-center px-3 gap-2">
+        <div className="flex justify-end -mt-10">
+          <div className="w-[240px] h-[45px] bg-white shadow-lg border border-black-900 rounded-full flex items-center px-3 gap-2">
             <MapPin className="text-blue-900 w-4 h-4" />
             <p className="text-black text-sm">9 locations across Québec</p>
           </div>
@@ -40,7 +40,7 @@ const OurLocations = () => {
 
       </div>
 
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-8 md:px-10 mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 md:px-4 mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
 
         {tabledata.map((data, index) => (
           <div
@@ -57,7 +57,6 @@ const OurLocations = () => {
 
             <div className="relative z-20 h-full flex flex-col justify-between p-5 text-white">
 
-              {/* Logo at top center */}
               <div className="flex justify-center pt-2">
                 <img
                   src="/logo.svg"
@@ -65,15 +64,14 @@ const OurLocations = () => {
                 />
               </div>
 
-              {/* Text at bottom left */}
               <div>
                 <p className="text-xs sm:text-sm opacity-90 tracking-widest uppercase">{data.reg}</p>
                 <h2 className="text-lg sm:text-xl font-semibold mt-1">{data.con}</h2>
-                <p className="text-xs sm:text-sm opacity-90 mt-1 border-b border-white/40 pb-3">
+                <p className="text-xs sm:text-sm opacity-90 ">
                   {data.loc}
                 </p>
-                <div className="pt-3 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-all duration-300">
-                  <p className="text-sm whitespace-nowrap">View location & book →</p>
+                <div className="pt-3 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-all duration-300 border-t border-white/40">
+                  <p className="text-sm whitespace-nowrap ">View location & book →</p>
                   <p className="text-sm whitespace-nowrap">• Open Now</p>
                 </div>
               </div>
@@ -86,12 +84,16 @@ const OurLocations = () => {
       </div>
 
       <div className="mt-20">
-  <div className="max-w-[1320px] mx-auto px-4 sm:px-8 md:px-10 border-t border-[#8DD0DE] pt-7 flex flex-col sm:flex-row justify-between items-center gap-6">
+  <div className="max-w-[1400px] mx-auto px-4 sm:px-8 md:px-4 border-t border-gray-500/20 pt-7 flex flex-col sm:flex-row justify-between items-center gap-6">
 
-          <p className="text-black font-semibold text-center sm:text-left">
-            Ready to experience healthcare{" "}
-            <span className="text-[#004F8F]">designed around you?</span>
-          </p>
+          <div>
+          <h2 className="text-black font-bold text-center sm:text-left text-md">
+            Can't find a location near you?
+          </h2>
+          <p
+          className="text-gray-500 text-sm mt-2"
+          >More locations coming soon. Book at the nearest clinic and we'll take care of the rest.</p>
+          </div>
 
           <button className="w-[177px] h-[45px] bg-[#155E99] hover:bg-[#17395E] text-white font-medium rounded-sm transition-all duration-200">
             Book an Appointment

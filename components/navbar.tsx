@@ -50,17 +50,17 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 bg-white transition-shadow duration-300 ${
-        scrolled ? "shadow-md" : "border-b border-gray-100"
+      className={`fixed top-0 left-0 w-full h-[73px] z-50 bg-white transition-shadow duration-300 ${
+        scrolled ? "shadow-md" : "border-b border-gray-200"
       }`}
     >
-      <nav className="max-w-[1300px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <nav className="max-w-[1500px] mx-auto px-14 sm:px-16 h-16 flex items-center justify-between mt-1">
 
         <Link href="/" className="flex-shrink-0">
-          <img src="/flowrence.svg" alt="Flowrence" className="h-4 w-auto" />
+          <img src="/flowrence.svg" alt="Flowrence" className="h-[16px] w-[175px]" />
         </Link>
 
-        <ul className="hidden lg:flex items-center gap-8">
+        <ul className="hidden lg:flex items-center gap-7">
           <li className="relative">
             <button
               onClick={() => setServicesOpen(!servicesOpen)}
@@ -106,22 +106,22 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden lg:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-5">
 
           <button
             onClick={() => setLanguage(language === "EN" ? "FR" : "EN")}
-            className="text-sm font-semibold"
+            className="text-sm "
           >
             <span className={language === "EN" ? "text-[#155E99]" : "text-gray-400"}>
-              EN
+              FR
             </span>
             <span className="mx-1 text-gray-300">|</span>
             <span className={language === "FR" ? "text-[#155E99]" : "text-gray-400"}>
-              FR
+              EN
             </span>
           </button>
 
-          <button className="w-[177px] h-[45px] bg-[#155E99] hover:bg-[#17395E] text-white font-medium rounded-sm transition-all duration-200">
+          <button className="w-[177px] h-[45px] bg-[#1A609A] hover:bg-[#17395E] text-white text-[14px] font-medium rounded-sm transition-all duration-200">
             Book an Appointment
           </button>
         </div>

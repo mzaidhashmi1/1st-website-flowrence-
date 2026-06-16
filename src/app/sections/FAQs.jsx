@@ -113,7 +113,6 @@ export default function FAQPage() {
     <div className="min-h-screen bg-white font-sans">
       <div className="max-w-[1500px] mx-auto px-10 sm:px-16 lg:px-24 py-12 sm:py-16 md:py-20 flex flex-col lg:flex-row gap-12 lg:gap-20">
 
-        {/* LEFT SIDE */}
         <div className="w-full lg:w-[350px] lg:flex-shrink-0 pt-0 lg:pt-2">
           <p className="text-xs text-blue-900 mb-4 tracking-wide">
             — FAQs
@@ -129,10 +128,8 @@ export default function FAQPage() {
           </p>
         </div>
 
-        {/* RIGHT SIDE */}
         <div className="flex-1 min-w-0">
 
-          {/* TABS */}
           <div className="flex flex-wrap gap-2 mb-6">
             {tabs.map((tab) => (
               <button
@@ -155,7 +152,6 @@ export default function FAQPage() {
 
           <hr className="w-full max-w-[910px] -mt-2 pb-5" />
 
-          {/* FAQ ITEMS */}
           <div className="flex flex-col gap-2 sm:gap-2.5">
             {faqs[activeTab].map((item, i) => (
               <div
@@ -166,7 +162,11 @@ export default function FAQPage() {
                   onClick={() => toggle(i)}
                   className="w-full flex justify-between items-center px-4 sm:px-6 py-4 sm:py-5 text-left"
                 >
-                  <span className="text-sm sm:text-base font-semibold text-[#0f2d5e]">
+                  <span
+                    className={`text-sm sm:text-base font-semibold ${
+                      openIndex === i ? "text-[#004F8F]" : "text-black"
+                    }`}
+                  >
                     Q. {item.q}
                   </span>
 

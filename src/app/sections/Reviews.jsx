@@ -42,23 +42,23 @@ const Reviews = () => {
 
   return (
     <section className="bg-[#F0F8FA] py-24 overflow-x-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-8xl mx-auto px-1 sm:px-1 lg:px-20">
         <div className="grid lg:grid-cols-[420px_1fr] gap-10 lg:gap-16 items-center">
           <div>
             <p className="uppercase tracking-[0.2em] text-xs font-semibold text-[#1A609A] mb-5">
               — Patient Reviews
             </p>
 
-            <h1 className="text-4xl sm:text-5xl font-bold text-[#0F2A47] leading-tight mb-8">
+            <h1 className="text-4xl sm:text-[40px] font-bold text-[#0F2A47] leading-tight mb-8">
               What Our
               <br />
               <span className="text-[#004F8F]">Patients</span>
               <br />
-              Are <span className="text-[#004F8F]">Saying</span>
+              are <span className="text-[#004F8F]">saying</span>
             </h1>
 
             <div className="flex items-center gap-4 mb-8">
-              <span className="text-4xl font-bold text-[#004F8F]">4.9</span>
+              <span className="text-5xl font-bold text-[#004F8F]">4.9</span>
               <div>
                 <div className="text-[#F5A623] text-xl">★★★★★</div>
                 <p className="text-sm text-[#4A6070]">
@@ -67,7 +67,7 @@ const Reviews = () => {
               </div>
             </div>
 
-            <button className="flex items-center gap-3 bg-white border border-slate-200 rounded-full px-5 py-3 shadow-sm">
+            <button className="flex items-center gap-3 bg-white border border-slate-200 rounded-2xl px-5 py-3 shadow-sm">
               <img src="/google.svg" alt="Google" className="w-5 h-5" />
               <span className="font-medium text-[#0F2A47]">
                 Verified on Google
@@ -76,9 +76,9 @@ const Reviews = () => {
           </div>
 
           <div className="min-w-0 flex flex-col">
-            <div className="relative pb-4">
-              <div className="hidden sm:block absolute -bottom-2 left-3 right-65 h-[100px] bg-white border border-blue-900/20 rounded-xl" />
-              <div className="hidden sm:block absolute bottom-1 left-2 right-64 h-[100px] bg-white border border-blue-900/20 rounded-xl" />
+            <div className="relative pb-4 pl-40">
+              <div className="hidden sm:block absolute -bottom-2 left-43 right-62 h-[100px] bg-white border border-blue-900/20 rounded-xl" />
+              <div className="hidden sm:block absolute bottom-1 left-41 right-60 h-[100px] bg-white border border-blue-900/20 rounded-2xl" />
 
               <div className="overflow-hidden w-full relative">
                 <div
@@ -136,17 +136,13 @@ const Reviews = () => {
             <div className="flex justify-center mt-8 gap-4">
               <button
                 onClick={() => setIndex((prev) => Math.max(prev - 1, 0))}
-                className="w-12 h-12 rounded-full border-2 border-[#004F8F] text-[#004F8F] hover:bg-[#004F8F] hover:text-white transition text-2xl lg:-ml-40 xl:-ml-58"
+                className="w-12 h-12 rounded-full border-2 border-[#004F8F] text-[#004F8F] hover:bg-[#004F8F] hover:text-white transition text-2xl lg:-ml-40 xl:-ml-20"
               >
                 &#8249;
               </button>
 
               <button
-                onClick={() =>
-                  setIndex((prev) =>
-                    Math.min(prev + 1, reviews.length - visibleCards)
-                  )
-                }
+                onClick={() => setIndex((prev) => Math.min(prev + 1, reviews.length - visibleCards))}
                 className="w-12 h-12 rounded-full border-2 border-[#004F8F] text-[#004F8F] hover:bg-[#004F8F] hover:text-white transition text-2xl"
               >
                 &#8250;

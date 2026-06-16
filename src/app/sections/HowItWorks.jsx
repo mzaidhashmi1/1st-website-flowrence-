@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+
 const cn = (...classes) => classes.filter(Boolean).join(" ");
 
 const steps = [
@@ -48,8 +49,8 @@ const steps = [
 
 export default function ScrollTimeline() {
   const [activeStep, setActiveStep] = useState(0);
-  const [progress, setProgress] = useState(0);
-  const progressRef = useRef(0);
+  const [progressHeight, setProgressHeight] = useState(0);
+
   const stepRefs = useRef([]);
 
   useEffect(() => {
@@ -78,42 +79,19 @@ export default function ScrollTimeline() {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const el = stepRefs.current;
-      if (!el || el.length === 0) return;
+    const firstStep = stepRefs.current[0];
+    const currentStep = stepRefs.current[activeStep];
 
-      const first = el[0];
-      const last = el[el.length - 1];
-      if (!first || !last) return;
+    if (!firstStep || !currentStep) return;
 
-      const start = first.getBoundingClientRect().top;
-      const end = last.getBoundingClientRect().bottom;
-      const windowHeight = window.innerHeight;
+    const firstCenter =
+      firstStep.offsetTop + firstStep.offsetHeight / 2;
 
-      const target =
-        ((windowHeight - start) / (end - start)) * 100;
+    const currentCenter =
+      currentStep.offsetTop + currentStep.offsetHeight / 2;
 
-      progressRef.current = Math.min(100, Math.max(0, target));
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const animate = () => {
-      setProgress((prev) => {
-        const diff = progressRef.current - prev;
-        return prev + diff * 0.1;
-      });
-
-      requestAnimationFrame(animate);
-    };
-
-    animate();
-  }, []);
+    setProgressHeight(currentCenter - firstCenter);
+  }, [activeStep]);
 
   return (
     <section className="relative bg-[#D2EDF3] min-h-screen py-24 px-4">
@@ -130,11 +108,10 @@ export default function ScrollTimeline() {
       </p>
 
       <div className="relative max-w-3xl mx-auto">
-
         <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[2px] bg-[#a8cce4]">
           <div
-            className="w-full bg-[#004F8F]"
-            style={{ height: `${progress}%` }}
+            className="w-full bg-[#004F8F] transition-all duration-700 ease-out"
+            style={{ height: `${progressHeight}px` }}
           />
         </div>
 
@@ -164,7 +141,12 @@ export default function ScrollTimeline() {
                 )}
               >
                 <div className="w-30 h-30 rounded-full flex items-center justify-center transition-all duration-700">
-                  <img src={step.icon} alt={step.title} width={200} height={200} />
+                  <img
+                    src={step.icon}
+                    alt={step.title}
+                    width={200}
+                    height={200}
+                  />
                 </div>
               </div>
 
@@ -196,12 +178,7 @@ export default function ScrollTimeline() {
                     : "opacity-40 translate-y-2"
                 )}
               >
-                <span
-                  className={cn(
-                    "text-5xl font-black transition-colors duration-500",
-                    isActive ? "text-[#004F8F]" : "text-[#004F8F]"
-                  )}
-                >
+                <span className="text-5xl font-black text-[#004F8F]">
                   {step.number}
                 </span>
 

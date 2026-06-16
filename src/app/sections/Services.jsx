@@ -150,27 +150,30 @@ const Services = () => {
   ];
 
   return (
-    <section className="bg-white py-12 sm:py-16 md:py-20 lg:py-24 rounded-t-[40px] sm:rounded-t-[60px] md:rounded-t-[80px]  -mt-40 sm:-mt-48 md:-mt-56 lg:-mt-68 relative z-10">
+    <section className="bg-white py-12 sm:py-16 md:py-20 lg:py-24 rounded-t-[40px] sm:rounded-t-[60px] md:rounded-t-[80px]  -mt-40 sm:-mt-48 md:-mt-56 lg:-mt-60 relative z-10">
       <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
 
         <div className="text-center mb-8 sm:mb-12 md:mb-16">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#0F2A47] mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-[45px] font-bold text-[#0F2A47] mb-4">
             Our Services
           </h1>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5 md:gap-6 ">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-1 sm:gap-1 md:gap-1 pl-8 pr-2">
           {services.map((service, index) => (
             <div
               key={index}
               className="
-                bg-white border border-slate-200 border-t-3 border-t-[#8DD0DE]
-                rounded-xl
+                bg-white border border-slate-200 border-t-4 border-t-[#8DD0DE]
+                border rounded-xl
+                
                 flex flex-col
                 relative
+                h-[236px]
+                w-[440px]
+                mb-6
               "
             >
-              {/* Card top content */}
               <div className="p-4 sm:p-5 md:p-6 flex flex-col flex-1">
                 <div className="flex justify-between items-start">
                   <h3 className="font-bold text-sm sm:text-base text-[#0F2A47] leading-snug max-w-[75%] -mt-3 pb-3">
@@ -186,7 +189,6 @@ const Services = () => {
                   </div>
                 </div>
 
-                {/* Price pills */}
                 <div className="space-y-2">
                   <div className="bg-[#E5F3F7] rounded-lg px-3 py-2 flex items-center gap-3">
                     <span className="w-2 h-2 rounded-full bg-[#1A609A] flex-shrink-0" />
@@ -204,7 +206,6 @@ const Services = () => {
                   )}
                 </div>
 
-                {/* Bottom row: Book Now OR dropdown toggle + icon */}
                 <div className="flex justify-between items-end pt-3 sm:pt-4 mt-auto">
                   {service.dropdown ? (
                     <button
@@ -235,8 +236,6 @@ const Services = () => {
                 </div>
               </div>
 
-              {/* Dropdown sub-services */}
-              {/* Dropdown sub-services */}
 {service.dropdown && (
   <div
     className={`
@@ -252,7 +251,7 @@ const Services = () => {
       {service.subServices.map((sub, subIndex) => (
         <div
           key={subIndex}
-          className="flex items-center justify-between px-4 sm:px-5 py-3 bg-[#F4FAFC]"
+          className="flex items-center justify-between px-4 sm:px-5 py-3 bg-[#E0EEF2]"
         >
           <div>
             <p className="text-sm font-semibold text-[#0F2A47] leading-snug">
@@ -264,7 +263,7 @@ const Services = () => {
           </div>
 
           <div className="flex items-center gap-2 flex-shrink-0 ml-3">
-            <button className="px-4 py-2 bg-[#155E99] hover:bg-[#17395E] text-white text-sm font-medium rounded-sm transition-all duration-200">
+            <button className="px-4 py-2 bg-[#155E99] h-[32px] w-[80px] hover:bg-[#17395E] text-white text-[9px] font-medium rounded-sm transition-all duration-200">
               Book Now
             </button>
 
@@ -321,11 +320,10 @@ const Services = () => {
         </div>
       )}
 
-      {/* Stats */}
       <section className="w-full pt-12 sm:pt-16 md:pt-20 px-4">
-        <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-center">
+        <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-10 ">
           {stats.map((stat, index) => (
-            <div key={stat.label} className="flex items-center">
+            <div key={stat.label} className="flex items-center gap-10">
               <div className="flex flex-col items-center px-4 sm:px-8 text-center">
                 <span className="text-4xl sm:text-5xl font-bold text-[#004F8F] leading-none mb-2 sm:mb-3">
                   {stat.value}

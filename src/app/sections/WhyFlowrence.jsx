@@ -43,15 +43,15 @@ const features = [
 const WhyFlowrence = () => {
   return (
     
-    <section className="bg-[#D2EDF3] py-12 sm:py-16 md:py-20 lg:py-24">
+    <section className="bg-[#D2EDF3] py-12 sm:py-16 md:py-20 lg:py-15">
       
-      <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-4">
+      <div className="max-w-[1400px] mx-auto px-2 sm:px-4 lg:px-4">
         
         <div className="grid lg:grid-cols-[550px_1fr] gap-8 sm:gap-12 lg:gap-16 items-start">
 
           <div>
             <div className="relative">
-              <p className="uppercase tracking-[0.2em] text-xs font-semibold text-[#1A609A] mb-4 sm:mb-5">
+              <p className="text-sm font-semibold text-[#1A609A] mb-4 sm:mb-5">
                 — Why Flowrence
               </p>
 
@@ -61,7 +61,7 @@ const WhyFlowrence = () => {
                 around <span className="text-[#004F8F]">you</span>
               </h2>
 
-              <p className="text-base sm:text-sm text-[#4A6070] leading-relaxed mb-10 sm:mb-12 md:mb-16">
+              <p className="text-base sm:text-sm text-[#4A6070] leading-relaxed mb-10 sm:mb-12 md:mb-12">
                 We combine professional medical expertise with a patient-<br/>first
                 approach — making quality care simple, accessible,<br/> and stress-free.
               </p>
@@ -70,7 +70,7 @@ const WhyFlowrence = () => {
                />
             </div>
 
-            <div className="space-y-8 sm:space-y-10 md:space-y-12 mr-20">
+            <div className="space-y-8 sm:space-y-10 md:space-y-6 mr-20">
               {features.map((feature) => (
                 <div key={feature.title} className="group flex items-start gap-4 sm:gap-5 hover:bg-white rounded-xl transition-all duration-300"  >
                   <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-14 md:h-14 bg-white rounded-2xl border border-slate-200 flex items-center justify-center flex-shrink-0 mb-5 mt-5 mr-5 ml-5 transition-all duration-300 group-hover:bg-[#155E99]">
@@ -126,13 +126,13 @@ const WhyFlowrence = () => {
         </div>
       </div>
 
-      <div className="border-t border-[#8DD0DE]  pt-7 -mb-5 w-[1250px] flex justify-between items-center">
+      <div className="border-t border-[#8DD0DE]  pt-6 pb-10 w-[1400px] flex justify-between items-center">
         <p className="text-black font-semibold">
           Ready to experience healthcare{" "}
           <span className="text-[#155E99]">designed around you?</span>
         </p>
 
-        <button className="w-[177px] h-[45px] bg-[#155E99] hover:bg-[#17395E] text-white font-medium rounded-sm transition-all duration-200">
+        <button className="w-[177px] h-[45px] bg-[#155E99] hover:bg-[#17395E] text-white font-medium rounded-sm transition-all duration-200 mr-8">
           Book an Appointment
         </button>
       </div>
